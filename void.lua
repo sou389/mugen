@@ -6,10 +6,10 @@ local pg = plr:WaitForChild("PlayerGui")
 if pg:FindFirstChild("DeltaUI") then pg.DeltaUI:Destroy() end
 
 local accent = Color3.fromRGB(0,170,255)
-_G.D = {accent=accent, speed=16, jump=50, plr=plr, themeEls={}}
+_G.D = {accent=accent, speed=16, jump=50, plr=plr, themeEls={}, lang="EN"}
 local function reg(e,p) table.insert(_G.D.themeEls,{element=e,property=p}) end
 
-local lang = "EN"
+-- 言語辞書
 local texts = {
     EN = { player="Player", item="Item", other="Other", teleport="Teleport", settings="Settings",
            speed="Speed", jump="Jump", infjump="Infinite Jump", wallwalk="Wall Walk",
@@ -17,16 +17,16 @@ local texts = {
            spin="Spin", transparent="Transparent", target_id="Target ID", stick="Stick to Player",
            tp_to_id="Teleport to ID", accentcolor="Accent Color", language="Language",
            save_loc="Save Location", players="Players", saved="Saved", open_ui="OPEN UI",
-           confirm_close="Close UI?", yes="YES", no="NO", spin_ph="Spin Speed..." },
+           confirm_close="Close UI?", yes="YES", no="NO" },
     JA = { player="プレイヤー", item="アイテム", other="その他", teleport="テレポート", settings="設定",
            speed="スピード", jump="ジャンプ", infjump="無限ジャンプ", wallwalk="壁歩き",
            wallclip="壁抜け", fly="飛ぶ", respawn="リスポーン", leave="退出",
            spin="スピン", transparent="透明化", target_id="相手のID", stick="くっつく",
            tp_to_id="IDにテレポート", accentcolor="テーマカラー", language="言語",
            save_loc="場所を保存", players="プレイヤー", saved="保存場所", open_ui="UIを開く",
-           confirm_close="UIを閉じますか？", yes="はい", no="いいえ", spin_ph="回転速度..." }
+           confirm_close="UIを閉じますか？", yes="はい", no="いいえ" }
 }
-function _G.D.T(k) return texts[lang][k] or k end
+function _G.D.T(k) return texts[_G.D.lang][k] or k end
 
 local gui = Instance.new("ScreenGui")
 gui.Name="DeltaUI" gui.ResetOnSpawn=false gui.Parent=pg
@@ -469,7 +469,7 @@ local enBtn=createLangBtn("English",15)
 local jaBtn=createLangBtn("Japanese",105)
 
 local function updateLang(newLang)
- lang=newLang
+ D.lang=newLang
  for _,t in ipairs(uiRefs.tabs) do t.obj.Text=D.T(t.key) end
  for _,t in ipairs(uiRefs.labels) do 
   if t.isPh then t.obj.PlaceholderText=D.T(t.key)
@@ -478,7 +478,7 @@ local function updateLang(newLang)
  D.cLabel.Text = D.T("confirm_close")
  D.yesBtn.Text = D.T("yes")
  D.noBtn.Text = D.T("no")
- if lang=="EN" then
+ if D.lang=="EN" then
   enBtn.BackgroundColor3=accent enBtn.TextColor3=Color3.fromRGB(255,255,255) jaBtn.BackgroundColor3=Color3.fromRGB(30,30,45) jaBtn.TextColor3=Color3.fromRGB(200,200,200)
  else
   jaBtn.BackgroundColor3=accent jaBtn.TextColor3=Color3.fromRGB(255,255,255) enBtn.BackgroundColor3=Color3.fromRGB(30,30,45) enBtn.TextColor3=Color3.fromRGB(200,200,200)
